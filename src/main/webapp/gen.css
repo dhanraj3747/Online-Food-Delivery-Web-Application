@@ -1,0 +1,457 @@
+/* =====================================================
+   BASE STYLES & COLOR VARIABLES (WITH COLOR NAMES)
+===================================================== */
+:root {
+
+    /* 🌈 SHINING PEARLESCENT BACKGROUND GRADIENT */
+    --gradient-main: linear-gradient(135deg,
+        #00F2FE 0%,     /* Electric Cyan */
+        #FB18FF 40%,    /* Neon Magenta */
+        #FFFFFF 70%,    /* Pure White */
+        #70CFFF 100%    /* Soft Sky Blue */
+    );
+
+
+    /* 🎨 BRAND TEXT GRADIENT */
+    --brand-gradient: linear-gradient(
+        to right,
+        #00F2FE,        /* Electric Cyan */
+        #FB18FF         /* Neon Pink */
+    );
+
+    /* 🔵 PRIMARY UI COLOR */
+    --primary: #00E5FF;        /* Bright Sky Cyan */
+
+    /* 💖 SECONDARY / ACCENT COLOR */
+    --secondary: #FB18FF;      /* Vibrant Pink */
+
+    /* 🖤 MAIN TEXT COLOR */
+    --dark-text: #0F172A;      /* Deep Navy Black */
+
+    /* 🧊 NAVIGATION BAR GLASS BACKGROUND */
+    --bg-nav: rgba(255, 255, 255, 0.7); /* Frosted White */
+
+    /* 🪟 CARD GLASS BACKGROUND */
+    --bg-card: rgba(255, 255, 255, 0.4); /* Translucent White */
+
+    /* ✨ GLASS BORDER */
+    --bg-glass-border: rgba(255, 255, 255, 0.6); /* Soft White Border */
+
+    /* ⚡ SMOOTH TRANSITION */
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration: none !important;
+    line-height: normal !important;
+    scroll-behavior:smooth;
+}
+
+/* =====================================================
+   BODY BACKGROUND
+===================================================== */
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--gradient-main);
+    background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: shineBG 10s ease infinite;
+    color: var(--dark-text);
+    min-height: 100vh;
+        scroll-behavior:auto;
+}
+
+/* 🎞️ BACKGROUND ANIMATION */
+@keyframes shineBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =====================================================
+   NAVIGATION BAR
+===================================================== */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--bg-nav);
+     --brand-gradient: linear-gradient(
+        to right,
+        #00F2FE,        /* Electric Cyan */
+        #FB18FF         /* Neon Pink */
+    );
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 30px rgba(251, 24, 255, 0.1); /* Pink Glow */
+}
+
+/* BRAND */
+.brand h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* NAV BUTTONS */
+.nav-actions {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.nav-btn {
+    color: var(--dark-text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+/* PRIMARY NAV BUTTON */
+.nav-btn.primary {
+    background: var(--brand-gradient);
+    padding: 8px 22px;
+    border-radius: 50px;
+    color: #FFFFFF !important; /* White */
+    box-shadow: 0 4px 15px rgba(251, 24, 255, 0.3); /* Pink Glow */
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+    padding: 80px 5% 40px;
+    text-align: center;
+        
+
+}
+
+.header .title-block  {
+    font-size: 1.5rem;
+    color: #ffff;
+    font-weight: 900;
+}
+
+/* =====================================================
+   CHIP BAR
+===================================================== */
+.chipbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 5%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.chip {
+    padding: 10px 25px;
+    background: rgba(255, 255, 255, 0.6); /* Frosted White */
+    border: 1px solid var(--bg-glass-border);
+    border-radius: 50px;
+    color: var(--dark-text);
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+/* =====================================================
+   RESTAURANT GRID
+===================================================== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 20px 5% 50px;
+        scroll-behavior:smooth;
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+.card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: var(--transition);
+    border: 2px solid var(--bg-glass-border);
+    backdrop-filter: blur(15px);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--primary); /* Sky Cyan */
+}
+
+/* CARD IMAGE */
+.card-media img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* CARD BODY */
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rname {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--dark-text);
+}
+
+/* ⭐ RATINGS */
+.rating {
+    color: var(--secondary); /* Neon Pink */
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+/* INFO ROW */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.delivery-time {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.location {
+    font-size: 1rem;
+    font-weight: 700;
+    color:  #0F172A; /* Pink Highlight */
+}
+
+/* =====================================================
+   VIEW MENU BUTTON
+===================================================== */
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+   /*   background: linear-gradient(to left, #00F2FE, #FFFFFF);/*  *
+    color: #000000; /* White */
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25); /* Cyan Glow */
+}
+
+.btn:hover {
+    background: linear-gradient(to left, #00F2FE, #FFFFFF);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(251, 24, 255, 0.45); /* Strong Pink Glow */
+}
+
+
+	
+	
+	.sym::before {
+  content: "\1F6D2";
+  font-size: 24px;
+  color:000000;
+}
+
+
+
+/* =====================================================
+   CART BADGE
+===================================================== */
+.cart .badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--dark-text); /* Navy Black */
+    color: #00F2FE;               /* Cyan */
+    padding: 4px 8px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+.copyright-text {
+  font-size: 1rem;
+  color: #000000; /* Muted gray text color */
+  margin: 0;
+  font-weight: 400;
+  margin-left:30rem;
+}
+
+/* ===============================
+   FOOTER BASE
+   =============================== */
+.footer {
+    background: #f5f5f7;
+    padding: 60px 10%;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+/* ===============================
+   TOP SECTION
+   =============================== */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* Column */
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 16px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    font-size: 1.05rem;
+    color: #6b6b6b;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #000;
+}
+
+/* ===============================
+   SOCIAL ICONS
+   =============================== */
+.social-icons {
+    display: flex;
+    gap: 18px;
+}
+
+.social-icons a {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover {
+    background: #e0e0e0;
+    transform: translateY(-3px);
+}
+
+/* ===============================
+   DIVIDER
+   =============================== */
+.footer hr {
+    margin: 50px 0 35px;
+    border: none;
+    height: 1px;
+    background: #ccc;
+}
+
+/* ===============================
+   BOTTOM SECTION
+   =============================== */
+.footer-bottom {
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* ===============================
+   STORE BUTTONS
+   =============================== */
+.store-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.store-buttons img {
+    height: 48px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.store-buttons img:hover {
+    transform: scale(1.05);
+}
+.social-icons {
+    display: flex;
+    gap: 18px;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+    background: #e5e5e5;
+    color: #333;
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.social-icons a:hover .fa-linkedin-in { color: #0A66C2; }
+.social-icons a:hover .fa-youtube { color: #FF0000; }
+.social-icons a:hover .fa-facebook-f { color: #1877F2; }
+.social-icons a:hover .fa-twitter { color: #1DA1F2; }
+

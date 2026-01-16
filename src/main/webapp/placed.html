@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Order Placed 🎉</title>
+
+<style>
+/* ======================================================
+   COLOR SYSTEM – INTENSE WHITE CELEBRATION THEME
+   ====================================================== */
+:root {
+
+  /* PURE WHITE BACKGROUNDS */
+  --bg1: #ffffff;     /* Pure white */
+  --bg2: #f9f9f9;     /* Soft white gradient */
+
+  /* Celebration accent colors */
+  --pink:   #ff2d95;
+  --yellow: #ffd700;
+  --orange: #ff7a00;
+  --blue:   #00e5ff;
+  --green:  #39ff14;
+  --purple: #a855f7;
+  --red:    #ff1744;
+}
+
+/* ======================================================
+   RESET
+   ====================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ======================================================
+   BODY – INTENSE WHITE BACKGROUND
+   ====================================================== */
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Arial Black", sans-serif;
+
+  /* White luxury layered background */
+  background:
+    radial-gradient(triangle  at top, #ffffff, transparent 45%),
+    radial-gradient(triangle  at bottom, #f0f0f0, transparent 55%),
+    linear-gradient(135deg, var(--bg2), var(--bg1));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ======================================================
+   SOFT SPARK GRID (VISIBLE ON WHITE)
+   ====================================================== */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(
+      triangle,
+      rgba(0,0,0,.05) 0 2px,
+      transparent 2px 60px
+    );
+  animation: bgPulse 6s infinite alternate;
+}
+
+@keyframes bgPulse {
+  from { opacity: .25; }
+  to   { opacity: .55; }
+}
+
+/* ======================================================
+   CONFETTI RAIN
+   ====================================================== */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 18px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-120vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(120vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ======================================================
+   FIREWORK POPPERS
+   ====================================================== */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 2s infinite ease-out;
+}
+
+.firework::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    0 -40px var(--pink),
+    0  40px var(--yellow),
+    40px 0 var(--blue),
+    -40px 0 var(--orange),
+    28px 28px var(--green),
+    -28px -28px var(--purple),
+    -28px 28px var(--red),
+    28px -28px var(--yellow);
+}
+
+@keyframes explode {
+  0%   { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ======================================================
+   LASER BLAST RINGS (VISIBLE ON WHITE)
+   ====================================================== */
+   
+.blaster {
+  position: absolute;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  animation: spin linear infinite;
+}
+
+.blaster.one {
+  width: 600px;
+  height: 600px;
+  border-top-color: var(--pink);
+  border-bottom-color: var(--orange);
+  animation-duration: 4s;
+}
+
+.blaster.one1{
+  width: 600px;
+  height: 600px;
+  border-top-color: var(--pink);
+  border-bottom-color: var(--orange);
+  animation-duration: 4s;
+}
+.blaster.one11{
+  width: 600px;
+  height: 600px;
+  border-top-color: var(--pink);
+  border-bottom-color: var(--orange);
+  animation-duration: 4s;
+}
+
+.blaster.two {
+  width: 850px;
+  height: 850px;
+  border-left-color: var(--blue);
+  border-right-color: var(--yellow);
+  animation-duration: 7s;
+}
+
+.blaster.two1 {
+  width: 850px;
+  height: 850px;
+  border-left-color: var(--blue);
+  border-right-color: var(--yellow);
+  animation-duration: 7s;
+}
+
+.blaster.two11 {
+  width: 850px;
+  height: 850px;
+  border-left-color: var(--blue);
+  border-right-color: var(--yellow);
+  animation-duration: 7s;
+}
+
+.blaster.three {
+  width: 1100px;
+  height: 1100px;
+  border-top-color: var(--green);
+  border-bottom-color: var(--purple);
+  animation-duration: 10s;
+}
+.blaster.three1 {
+  width: 1100px;
+  height: 1100px;
+  border-top-color: var(--green);
+  border-bottom-color: var(--purple);
+  animation-duration: 10s;
+}
+.blaster.three11 {
+  width: 1100px;
+  height: 1100px;
+  border-top-color: var(--green);
+  border-bottom-color: var(--purple);
+  animation-duration: 10s;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ======================================================
+   CENTER GLASS CARD
+   ====================================================== */
+.card {
+  position: relative;
+  z-index: 10;
+  padding: 70px 90px;
+  border-radius: 25px;
+
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.9),
+    rgba(255,255,255,.6)
+  );
+
+  backdrop-filter: blur(18px);
+
+  text-align: center;
+
+  box-shadow:
+    0 20px 80px rgba(0,0,0,.15),
+    0 0 80px rgba(255,122,0,.4);
+}
+
+.card h3 {
+  font-size: 20px;
+  letter-spacing: 10px;
+  color: #333;
+}
+
+.card h1 {
+  margin-top: 20px;
+  font-size: clamp(46px, 7vw, 78px);
+  background: linear-gradient(
+    90deg,
+    var(--orange),
+    var(--pink),
+    var(--purple)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 5px;
+}
+
+.card p {
+  margin-top: 25px;
+  font-size: 22px;
+  color: #444;
+  letter-spacing: 2px;
+}
+
+/* ======================================================
+   BUTTON
+   ====================================================== */
+.card a {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 16px 48px;
+  border-radius: 50px;
+  background: linear-gradient(
+    135deg,
+    var(--pink),
+    var(--orange)
+  );
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  letter-spacing: 3px;
+  box-shadow: 0 10px 35px rgba(255,122,0,.6);
+  transition: transform .3s ease;
+}
+
+.card a:hover {
+  transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONFETTI -->
+<div class="confetti" style="left:5%;background:var(--pink)"></div>
+<div class="confetti" style="left:15%;background:var(--yellow);animation-delay:.5s"></div>
+<div class="confetti" style="left:25%;background:var(--blue);animation-delay:1s"></div>
+<div class="confetti" style="left:35%;background:var(--green);animation-delay:1.5s"></div>
+<div class="confetti" style="left:45%;background:var(--purple);animation-delay:2s"></div>
+<div class="confetti" style="left:55%;background:var(--red);animation-delay:.3s"></div>
+<div class="confetti" style="left:65%;background:var(--orange);animation-delay:.8s"></div>
+<div class="confetti" style="left:75%;background:var(--blue);animation-delay:1.3s"></div>
+<div class="confetti" style="left:85%;background:var(--yellow);animation-delay:1.8s"></div>
+<div class="confetti" style="left:95%;background:var(--pink);animation-delay:2.3s"></div>
+
+<!-- FIREWORKS -->
+<div class="firework" style="top:20%;left:20%"></div>
+<div class="firework" style="top:30%;right:25%;animation-delay:.5s"></div>
+<div class="firework" style="bottom:25%;left:30%;animation-delay:1s"></div>
+<div class="firework" style="bottom:20%;right:20%;animation-delay:1.5s"></div>
+
+
+<div class="firework" style="bottom:30%;left:20%;animation-delay:.6s"></div>
+<div class="firework" style="bottom:20%;right:25%;animation-delay:1s"></div>
+<div class="firework" style="bottom:35%;left:45%;animation-delay:1.4s"></div>
+<div class="firework" style="bottom:25%;right:40%;animation-delay:1.8s"></div>
+
+<div class="firework" style="top:50%;left:10%;animation-delay:2.2s"></div>
+<div class="firework" style="top:55%;right:12%;animation-delay:2.6s"></div>
+<div class="firework" style="bottom:10%;left:50%;animation-delay:3s"></div>
+<div class="firework" style="top:8%;left:55%;animation-delay:3.4s"></div>
+
+<!-- BLASTERS -->
+<div class="blaster one"></div>
+<div class="blaster two"></div>
+<div class="blaster three"></div>
+
+<!-- BLASTERS -->
+<div class="blaster one1"></div>
+<div class="blaster two1"></div>
+<div class="blaster three1"></div>
+
+<!-- BLASTERS -->
+<div class="blaster one11"></div>
+<div class="blaster two11"></div>
+<div class="blaster three11"></div>
+
+
+
+<!-- CENTER CARD -->
+<div class="card">
+  <h3>ORDER PLACED</h3>
+  <h1>SUCCESSFULLY 🎉</h1>
+  <p>Your food is on the way 🚀</p>
+  <a href="restaurant">CONTINUE ORDERING</a>
+</div>
+
+</body>
+</html>

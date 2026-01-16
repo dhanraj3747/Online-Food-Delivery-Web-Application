@@ -1,0 +1,215 @@
+/* --- Base Styles & Variables --- */
+:root {
+    --primary: #2196F3;
+    --primary-hover: #6A1B9A;
+    --secondary: #E91E63;
+    --bg-body: #FF9933;
+    --bg-card: #FF9933;
+    --text-main: #1A1A1A;
+    --text-muted: #6B7280;
+    --shadow: 0 10px 25px rgba(0,0,0,0.05);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Navigation --- */
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: #E3F2FD;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- Navigation --- */
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand h1 {
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    color: var(--primary);
+}
+
+
+/* --- Chips (Categories) --- */
+.chipbar {
+    display: flex;
+    gap: 12px;
+    padding: 20px 5%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.chip {
+    padding: 8px 20px;
+    background:#FF5722;
+    border: 1px solid #E5E7EB;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* --- Restaurant Grid --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px 5%;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- Card Animation --- */
+.card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.card-media {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-media img {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+.card-media .badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    color: #FF0000;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* --- Card Body --- */
+.card-body {
+    padding: 20px;
+}
+
+.rname {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: var(--text-muted rgb(0, 230, 255));
+       font-size: 0.9rem;
+}
+
+.rating .stars {
+    color: var(--secondary);
+}
+
+.info-row {
+    display :rgb (255, 255, 255);
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dotted #E5E7EB;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* --- Buttons & UI Elements --- */
+.btn {
+    background: var(--primary);
+    color:#6A1B9A;
+     border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(255, 82, 59, 0.3);
+}
+
+.nav-btn.primary {
+    background: var(--primary);
+    color:#2196F3;
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+/* --- Entrance Animation --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.5s ease backwards;
+}
+
+/* Staggered animation for grid items */
+.grid a:nth-child(1) .card { animation-delay: 0.1s; }
+.grid a:nth-child(2) .card { animation-delay: 0.2s; }
+.grid a:nth-child(3) .card { animation-delay: 0.3s; }
+.grid a:nth-child(4) .card { animation-delay: 0.4s; }

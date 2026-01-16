@@ -1,0 +1,314 @@
+/* --- Base Styles & Variables --- */
+:root {
+    --primary: #7C4DFF;        /* Electric Purple */
+    --primary-hover: #651FFF;  /* Deeper Purple */
+    --secondary: #00E5FF;      /* Light Cyan Blue */
+    --bg-body: #0F0C29;        /* Deep Midnight */
+    --bg-card: #1B183E;        /* Dark Purple Card */
+    --bg-nav: #0B0920;         /* Deepest Navy */
+    --text-main: #E0E0FF;      /* Lavender White */
+    --text-muted: #9FA8DA;     /* Muted Periwinkle */
+    --shadow: 0 10px 25px rgba(124, 77, 255, 0.2);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+
+
+/* --- Meta Container Layout --- */
+.meta {
+    display: flex;
+    justify-content: space-between; /* Pushes name to left and rating to right */
+    align-items: center;           /* Vertically aligns them in the center */
+    margin-bottom: 1px;            /* Removes extra space below the row */
+}
+
+/* --- Restaurant Name Styling --- */
+.rname {
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    margin: 0;                     /* Removes default H3 margins */
+    white-space: nowrap;           /* Keeps name on one line */
+    overflow: hidden;              /* Clips long names */
+    text-overflow: ellipsis;       /* Adds '...' for very long names */
+    flex: 1;                       /* Allows name to occupy available space */
+    padding-right: 10px;           /* Prevents name from touching stars */
+}
+
+/* --- Rating Styling --- */
+.rating {
+    display: flex;
+    align-items: center;
+    color: var(--secondary);       /* Light Cyan Blue */
+    font-weight: 800;
+    font-size: 0.9rem;
+    white-space: nowrap;           /* Prevents star from wrapping */
+}
+
+.stars {
+    margin-right: 4px;             /* Space between stars and the numeric value */
+    color: var(--secondary);
+    font-size: 0.8rem;
+}
+
+/* --- Subtitle (Cuisine) Styling --- */
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin: 0;                     /* Removes space to tighten the card look */
+    display: block;                /* Ensures it sits below the name row */
+}
+
+
+.rname {
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    margin: 0;
+    /* Prevents name from breaking into two lines */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.4; /* Tighter line height */
+}
+
+/* --- Navigation --- */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 5%;
+    background: var(--bg-nav);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid #2A265F;
+}
+
+.brand h1 {
+    font-size: 1.3rem;
+    color: var(--secondary);
+    letter-spacing: 1px;
+}
+
+.nav-right input {
+    background: #161430;
+    border: 1px solid #3F3B85;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    width: 250px;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.nav-btn.primary {
+    background: var(--primary);
+    padding: 6px 18px;
+    border-radius: 4px;
+    color: white !important;
+}
+
+/* --- Header & Chips --- */
+
+.header {
+    margin-top: 0;           /* Touches the navigation bar */
+    padding: 40px 5% 20px;   /* Adjusted padding for center balance */
+    background: var(--bg-nav); 
+    border-bottom: 1px solid rgba(124, 77, 255, 0.1);
+    
+    /* Centers all inline and text content inside the header */
+    text-align: center;      
+}
+
+.header .title-block h2 {
+    margin-top: 0;           
+    margin-bottom: 12px;
+    font-size: 2.5rem;       /* Slightly larger for a hero-style look */
+    color: var(--secondary); 
+    font-weight: 800;
+    
+    /* Ensures the h2 itself behaves as a block centered in the container */
+    display: block;
+}
+
+.header .title-block p {
+    margin: 0 auto;          /* Centers the paragraph block */
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 700px;        /* Prevents lines from getting too long to read */
+}
+
+/* Centering the Chipbar */
+.chipbar {
+    display: flex;
+    justify-content: center; /* Centers the chips horizontally */
+    gap: 12px;
+    padding: 25px 5%;
+    background-color: var(--bg-body);
+    overflow-x: auto;
+}
+
+.chipbar {
+    display: flex;
+    gap: 12px;
+    padding: 20px 5%;
+    background-color: var(--bg-body); /* Subtle shift to deep midnight */
+    overflow-x: auto;                 /* Allows horizontal scroll on mobile */
+    scrollbar-width: none;            /* Hides scrollbar (Firefox) */
+    -ms-overflow-style: none;         /* Hides scrollbar (IE/Edge) */
+}
+
+/* Hides scrollbar for Chrome, Safari, and Opera */
+.chipbar::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    padding: 8px 22px;
+    background: #1C1938;      /* Dark light purple */
+    border: 1px solid #3F3B85;
+    border-radius: 50px;      /* Full pill shape */
+    color: var(--text-main);
+    cursor: pointer;
+    white-space: nowrap;      /* Keeps text on one line */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.chip:hover {
+    background: var(--primary);       /* Electric Purple on hover */
+    border-color: var(--secondary);   /* Cyan border on hover */
+    color: #FFFFFF;
+    transform: translateY(-2px);      /* Subtle lift effect */
+    box-shadow: 0 4px 12px rgba(124, 77, 255, 0.3);
+}
+/* --- Grid (Strictly 4 per row) --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+    padding: 10px 5% 40px;
+}
+
+.grid a { text-decoration: none; color: inherit; }
+
+/* --- Tighter Card Styling --- */
+.card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid #2A265F;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 20px rgba(124, 77, 255, 0.2);
+}
+
+.card-media img {
+    width: 100%;
+    height: 160px; /* Reduced height to save space */
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 12px; /* Tight padding */
+}
+
+/* Rating next to Name */
+.name-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.rname {
+    font-size: 1.05rem;
+    color: #FFFFFF;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid rgba(159, 168, 218, 0.1);
+    color: var(--secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Tightened Button */
+.btn {
+    width: 100%;
+    padding: 8px;
+    margin-top: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+}
+
+/* --- Cart Badge --- */
+.cart .badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--secondary);
+    color: var(--bg-nav);
+    font-size: 0.65rem;
+    padding: 2px 5px;
+    border-radius: 50%;
+    font-weight: 900;
+}

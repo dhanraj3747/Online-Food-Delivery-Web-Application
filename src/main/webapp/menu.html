@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu</title>
+  <style>
+    /* Reset & base */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #ffffff;
+      color: #111; /* neutral text */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    h1{
+      font-size:1.5rem;
+      margin:0;
+      letter-spacing:0.2px;
+    }
+    .cart-summary{
+      font-size:0.95rem;
+      color:#222;
+      border:1px solid #ccc;
+      padding:6px 10px;
+      border-radius:8px;
+      background:transparent;
+    }
+
+    /* Grid */
+    .menu-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:18px;
+    }
+
+    /* Card */
+    .card{
+      border:1px solid #e0e0e0;
+      border-radius:12px;
+      padding:12px;
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      transition: transform .12s ease, box-shadow .12s ease;
+      min-height:320px;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .thumb{
+      width:100%;
+      height:150px;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid #eee;
+      background:#f6f6f6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .thumb svg{ width:100%; height:100%; display:block; }
+
+    .content{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1 1 auto;
+    }
+
+    .title-row{
+      display:flex;
+      align-items:start;
+      justify-content:space-between;
+      gap:8px;
+    }
+    .name{
+      font-size:1.03rem;
+      margin:0;
+      line-height:1.2;
+      font-weight:600;
+      color:#111;
+    }
+
+    .desc{
+      margin:0;
+      font-size:0. ninerem;
+      font-size:0. ninerem; /* fallback spacing */
+      color:#444;
+      line-height:1.35;
+      margin-top:2px;
+    }
+
+    .meta-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:6px;
+    }
+
+    .price{
+      font-weight:700;
+      color:#111;
+      font-size:1rem;
+    }
+
+    .rating{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      color:#111;
+      font-size:0.95rem;
+    }
+    .stars{
+      letter-spacing:2px;
+      font-size:1rem;
+      color:#111;
+    }
+    .rating-num{
+      color:#444;
+      font-size:0.9rem;
+    }
+
+    /* Add to cart form/button */
+    .actions{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:auto;
+    }
+
+    .add-form{ margin:0; }
+
+    .add-button{
+      -webkit-appearance:none;
+      appearance:none;
+      border:1px solid #333;
+      background:transparent;
+      color:#111;
+      padding:9px 12px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition: background .08s ease, color .08s ease, transform .08s ease;
+    }
+    .add-button:hover{
+      background:#111;
+      color:#fff;
+    }
+    .add-button:active{ transform: translateY(1px); }
+    .add-button:focus{ outline:3px solid rgba(0,0,0,0.08); outline-offset:2px; }
+
+    /* small responsive tweaks */
+    @media (max-width:420px){
+      .thumb{ height:120px }
+    }
+
+    /* accessibility */
+    .sr-only{
+      position:absolute!important;
+      height:1px;width:1px;
+      overflow:hidden;
+      clip:rect(1px,1px,1px,1px);
+      white-space:nowrap;
+    }
+
+    /* simple subtle divider for card footer */
+    .card .meta-divider{
+      border-top:1px solid #f0f0f0;
+      margin-top:8px;
+      padding-top:8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Menu</h1>
+    <div class="cart-summary" aria-live="polite">Cart: 0 items</div>
+  </header>
+
+  <main>
+    <section class="menu-grid" aria-label="Menu items">
+
+      <!-- 1 -->
+      <article class="card" aria-labelledby="item1-name">
+        <figure class="thumb" role="img" aria-label="Grilled Mushroom">
+          <!-- grayscale SVG placeholder -->
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f6f6f6"/>
+            <g stroke="#dedede" stroke-width="6" fill="none">
+              <path d="M30 180 q90 -110 180 -70 t160 -40" opacity="0.9"/>
+            </g>
+            <g fill="#e7e7e7">
+              <ellipse cx="110" cy="160" rx="60" ry="18"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial, Helvetica, sans-serif">Grilled Mushroom</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item1-name" class="name">Grilled Mushroom</h3>
+            <div class="price">$8.50</div>
+          </div>
+          <p class="desc">Charred mushrooms with garlic and herbs.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.5 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.5</span>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post" aria-label="Add Grilled Mushroom to cart">
+              <input type="hidden" name="item" value="Grilled Mushroom">
+              <input type="hidden" name="price" value="8.50">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card" aria-labelledby="item2-name">
+        <figure class="thumb" role="img" aria-label="Roasted Cauliflower">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f6f6f6"/>
+            <g stroke="#dedede" stroke-width="5" fill="none">
+              <circle cx="200" cy="110" r="58"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Roasted Cauliflower</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item2-name" class="name">Roasted Cauliflower</h3>
+            <div class="price">$7.25</div>
+          </div>
+          <p class="desc">Tender cauliflower with citrus glaze.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.2 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.2</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Roasted Cauliflower">
+              <input type="hidden" name="price" value="7.25">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card" aria-labelledby="item3-name">
+        <figure class="thumb" role="img" aria-label="Herb Salad">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f7f7f7"/>
+            <g fill="#eaeaea">
+              <rect x="40" y="60" rx="8" ry="8" width="320" height="120"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Herb Salad</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item3-name" class="name">Herb Salad</h3>
+            <div class="price">$6.75</div>
+          </div>
+          <p class="desc">Mixed greens, herbs and toasted seeds.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.0 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.0</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Herb Salad">
+              <input type="hidden" name="price" value="6.75">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card" aria-labelledby="item4-name">
+        <figure class="thumb" role="img" aria-label="Lentil Stew">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            <g stroke="#e0e0e0" stroke-width="5" fill="none">
+              <path d="M60 160 q40 -60 140 -60 t140 60" />
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Lentil Stew</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item4-name" class="name">Lentil Stew</h3>
+            <div class="price">$9.00</div>
+          </div>
+          <p class="desc">Slow-cooked lentils with root vegetables.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.7 out of 5">
+              <span class="stars">★★★★★</span>
+              <span class="rating-num">4.7</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Lentil Stew">
+              <input type="hidden" name="price" value="9.00">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card" aria-labelledby="item5-name">
+        <figure class="thumb" role="img" aria-label="Pan-Seared Tofu">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f6f6f6"/>
+            <g fill="#e9e9e9">
+              <rect x="80" y="60" rx="6" ry="6" width="240" height="110"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Pan-Seared Tofu</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item5-name" class="name">Pan-Seared Tofu</h3>
+            <div class="price">$10.50</div>
+          </div>
+          <p class="desc">Crispy tofu with soy reduction.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.3 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.3</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Pan-Seared Tofu">
+              <input type="hidden" name="price" value="10.50">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card" aria-labelledby="item6-name">
+        <figure class="thumb" role="img" aria-label="Quinoa Bowl">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f7f7f7"/>
+            <g stroke="#e6e6e6" stroke-width="4" fill="none">
+              <path d="M40 180 q60 -100 160 -60 t160 -20" />
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Quinoa Bowl</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item6-name" class="name">Quinoa Bowl</h3>
+            <div class="price">$9.95</div>
+          </div>
+          <p class="desc">Quinoa, roasted veg and lemon tahini.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.6 out of 5">
+              <span class="stars">★★★★★</span>
+              <span class="rating-num">4.6</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Quinoa Bowl">
+              <input type="hidden" name="price" value="9.95">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="card" aria-labelledby="item7-name">
+        <figure class="thumb" role="img" aria-label="Spiced Carrot Soup">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            <g fill="#ededed">
+              <circle cx="200" cy="120" r="60"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Spiced Carrot Soup</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item7-name" class="name">Spiced Carrot Soup</h3>
+            <div class="price">$5.50</div>
+          </div>
+          <p class="desc">Silky carrot soup with toasted spices.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.1 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.1</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Spiced Carrot Soup">
+              <input type="hidden" name="price" value="5.50">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="card" aria-labelledby="item8-name">
+        <figure class="thumb" role="img" aria-label="Stuffed Pepper">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f6f6f6"/>
+            <g stroke="#e0e0e0" stroke-width="5" fill="none">
+              <path d="M120 160 q40 -80 160 -60" />
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Stuffed Pepper</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item8-name" class="name">Stuffed Pepper</h3>
+            <div class="price">$11.00</div>
+          </div>
+          <p class="desc">Bell pepper filled with grains and herbs.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.4 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.4</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Stuffed Pepper">
+              <input type="hidden" name="price" value="11.00">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="card" aria-labelledby="item9-name">
+        <figure class="thumb" role="img" aria-label="Seared Polenta">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f7f7f7"/>
+            <g fill="#eaeaea">
+              <rect x="70" y="80" rx="8" ry="8" width="260" height="80"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Seared Polenta</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item9-name" class="name">Seared Polenta</h3>
+            <div class="price">$8.95</div>
+          </div>
+          <p class="desc">Golden polenta with mushroom ragout.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.0 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.0</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Seared Polenta">
+              <input type="hidden" name="price" value="8.95">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card" aria-labelledby="item10-name">
+        <figure class="thumb" role="img" aria-label="Baked Feta">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f6f6f6"/>
+            <g fill="#e8e8e8">
+              <rect x="110" y="70" rx="6" ry="6" width="180" height="90"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Baked Feta</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item10-name" class="name">Baked Feta</h3>
+            <div class="price">$7.80</div>
+          </div>
+          <p class="desc">Creamy baked feta with herbs.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.2 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.2</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Baked Feta">
+              <input type="hidden" name="price" value="7.80">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card" aria-labelledby="item11-name">
+        <figure class="thumb" role="img" aria-label="Tomato Bruschetta">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            <g stroke="#e6e6e6" stroke-width="4" fill="none">
+              <path d="M40 160 q60 -90 160 -60 t160 40" />
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Tomato Bruschetta</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item11-name" class="name">Tomato Bruschetta</h3>
+            <div class="price">$6.00</div>
+          </div>
+          <p class="desc">Toasted bread topped with tomato and basil.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 3.9 out of 5">
+              <span class="stars">★★★☆☆</span>
+              <span class="rating-num">3.9</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Tomato Bruschetta">
+              <input type="hidden" name="price" value="6.00">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="card" aria-labelledby="item12-name">
+        <figure class="thumb" role="img" aria-label="Sweet Potato Fries">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f7f7f7"/>
+            <g fill="#eaeaea">
+              <rect x="90" y="70" rx="6" ry="6" width="220" height="60"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Sweet Potato Fries</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item12-name" class="name">Sweet Potato Fries</h3>
+            <div class="price">$4.95</div>
+          </div>
+          <p class="desc">Crispy fries with a light seasoning.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.3 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.3</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Sweet Potato Fries">
+              <input type="hidden" name="price" value="4.95">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="card" aria-labelledby="item13-name">
+        <figure class="thumb" role="img" aria-label="Black Bean Wrap">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f6f6f6"/>
+            <g fill="#e7e7e7">
+              <rect x="60" y="70" rx="10" ry="10" width="280" height="90"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Black Bean Wrap</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item13-name" class="name">Black Bean Wrap</h3>
+            <div class="price">$8.20</div>
+          </div>
+          <p class="desc">Black beans, rice and greens in a wrap.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.0 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.0</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Black Bean Wrap">
+              <input type="hidden" name="price" value="8.20">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="card" aria-labelledby="item14-name">
+        <figure class="thumb" role="img" aria-label="Coconut Rice">
+          <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#f5f5f5"/>
+            <g fill="#eaeaea">
+              <ellipse cx="200" cy="140" rx="120" ry="32"/>
+            </g>
+            <text x="18" y="36" fill="#9b9b9b" font-size="18" font-family="Arial">Coconut Rice</text>
+          </svg>
+        </figure>
+
+        <div class="content">
+          <div class="title-row">
+            <h3 id="item14-name" class="name">Coconut Rice</h3>
+            <div class="price">$3.95</div>
+          </div>
+          <p class="desc">Fluffy rice cooked in coconut milk.</p>
+
+          <div class="meta-row">
+            <div class="rating" aria-label="Rating 4.5 out of 5">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-num">4.5</span>
+            </div>
+          </div>
+
+          <div class="meta-divider">
+            <form class="add-form" action="#" method="post">
+              <input type="hidden" name="item" value="Coconut Rice">
+              <input type="hidden" name="price" value="3.95">
+              <button class="add-button" type="submit">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>

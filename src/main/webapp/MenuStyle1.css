@@ -1,0 +1,360 @@
+@charset "UTF-8";
+/* styles.css
+   Light-clear (default) + Intense theme via body.theme-intense
+   Usage:
+     - Default (light-clear): <body> ... </body>
+     - Intense: <body class="theme-intense"> ... </body>
+*/
+
+/* ---------- Theme variables (default = light / clear) ---------- */
+:root{
+  /* Surfaces */
+  --page-bg: #ffffff;
+  --surface: #fbfdff;
+  --muted-surface: #f6f9fb;
+
+  
+   --brand-gradient: linear-gradient(
+        to right,
+        #00F2FE,        /* Electric Cyan */
+        #FB18FF         /* Neon Pink */
+    );
+  /* Text */
+  --text: #0f1720;
+  --muted: #55646f;
+
+  /* Borders / dividers */
+  --border: #e6eef3;
+  --divider: #f0f4f8;
+
+  /* Accents */
+  --accent: #0ea5a4;       /* teal */
+  --accent-2: #2563eb;     /* blue */
+  --accent-strong: #04506a; /* darker teal for outlines */
+
+  /* Status */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Shadows */
+  --shadow: 0 8px 20px rgba(16,24,40,0.06);
+  --shadow-strong: 0 14px 40px rgba(2,6,23,0.12);
+
+  /* Typography sizing */
+  --base-padding: 12px;
+  
+}
+
+/* ---------- Intense theme (toggle by adding .theme-intense on body) ---------- */
+body.theme-intense,
+:root[data-theme="intense"]{
+  --page-bg: #071426;          /* deep navy */
+  --surface: linear-gradient(180deg, #071426 0%, #071426 100%);
+  --muted-surface: #0c1626;
+
+  --text: #e6f4ff;
+  --muted: #9fb9d9;
+
+  --border: rgba(255,255,255,0.06);
+  --divider: rgba(255,255,255,0.04);
+
+  --accent: #ff6b35;          /* vivid orange */
+  --accent-2: #7c3aed;        /* purple */
+  --accent-strong: #4a2b6b;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+
+  --shadow: 0 12px 30px rgba(2,6,23,0.45);
+  --shadow-strong: 0 20px 48px rgba(0,0,0,0.6);
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body{
+  margin: 0;
+  padding: 28px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background .18s ease, color .18s ease;
+}
+
+
+/* Back arrow button */
+.back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    font-size: 1.4rem;
+    font-weight: 900;
+
+    border-radius: 50%;
+    text-decoration: none;
+
+    color: #ffffff;
+    background: linear-gradient(
+        to right,
+        #833AB4,   /* Instagram Purple */
+        #E1306C    /* Instagram Pink */
+    );
+
+    box-shadow: 0 8px 20px rgba(225, 48, 108, 0.45);
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.back-btn:hover {
+    transform: translateX(-4px) scale(1.08);
+    box-shadow: 0 12px 28px rgba(245, 96, 64, 0.6);
+}
+
+/* Active click */
+.back-btn:active {
+    transform: scale(0.95);
+}
+
+
+/* ---------- Header ---------- */
+header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+h1{
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.2px;
+  font-weight: 700;
+}
+.cart-summary{
+  font-size: 0.95rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+/* ---------- Grid ---------- */
+.menu-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* ---------- Card ---------- */
+.card{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: calc(var(--base-padding) - 2px);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 320px;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 14%, var(--border) 86%);
+}
+
+/* ---------- Thumbnail ---------- */
+
+.thumb{
+  width: 70%;
+  height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, var(--muted) 40%);
+ 
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.thumb-img{
+	
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  transition: filter .18s ease, transform .18s ease;
+}
+
+.card:hover .thumb-img{
+ 
+  transform: scale(1.02);
+}
+
+/* ---------- Content ---------- */
+.content{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex: 1 1 auto;
+}
+
+.title-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.name{
+  font-size: 1.03rem;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.price{
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.desc{
+  margin: 0;
+  font-size: 0.95rem;
+  color: 00000;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* ---------- Meta row (rating / availability) ---------- */
+.meta-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:6px;
+  font-size:10rem;
+}
+
+.rating{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.stars{
+  letter-spacing: 2px;
+  font-size: 10rem;
+  color: var(--accent-2);
+}
+.rating-num{
+  color: var(--muted);
+  font-size:5rem;
+}
+
+/* Visible availability pill (optional markup if you add an element) */
+.availability{
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 8%, transparent 92%);
+  color: var(--accent-strong);
+}
+
+/* ---------- Divider / footer ---------- */
+.card .meta-divider{
+  border-top: 1px solid var(--divider);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* ---------- Add to cart / button ---------- */
+.actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+}
+.add-form{ margin: 0; }
+
+.add-button{
+  -webkit-appearance:none;
+  appearance:none;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, var(--border) 84%);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, transform .08s ease, box-shadow .12s ease;
+}
+
+.add-button:hover{
+  background: linear-gradient(
+      to right,
+      #00F2FE,   /* Electric Cyan */
+      #FB18FF    /* Neon Pink */
+  );
+  color: #ffffff;               /* white text */
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(251, 24, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+
+
+
+/* Disabled / unavailable button visual */
+
+
+/* ---------- Utilities & responsive ---------- */
+.sr-only{
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+.badge{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:6px 8px;
+  border-radius:999px;
+  font-size:0.85rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent 88%);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent 86%);
+}
+
+/* Responsive tweak */
+@media (max-width: 420px){
+  .thumb { height: 120px; }
+}
+
+/* Optional page-level light effect in intense theme */
+body.theme-intense .menu-grid{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  padding: 6px;
+  border-radius: 10px;
+}
